@@ -2212,3 +2212,55 @@ body {
 .task-action-menu.open .task-action-dropdown {
     display: block;
 }
+
+
+/* VOICE AI ASSISTANT */
+
+.voice-ai-panel {
+    margin-bottom: 24px;
+}
+
+.voice-ai-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.voice-ai-header h2 {
+    margin: 4px 0;
+}
+
+.voice-ai-header p {
+    margin-bottom: 0;
+}
+
+.voice-ai-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.voice-ai-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 14px;
+}
+
+.voice-ai-panel label {
+    display: block;
+    margin-top: 14px;
+}
+
+.voice-ai-panel #recordingStatus {
+    margin-top: 14px;
+}
+
+.voice-ai-panel #aiResult {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #ddd);
+}

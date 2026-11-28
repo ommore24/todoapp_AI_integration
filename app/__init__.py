@@ -171,14 +171,16 @@ def create_app():
         create_default_admin()
 
     # Register blueprints
+    # Register blueprints
     from .auth import auth_bp
     from .tasks import tasks_bp
     from .admin import admin_bp
+    from .ai import ai_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(tasks_bp, url_prefix="/api/tasks")
     app.register_blueprint(admin_bp, url_prefix="/api/admin")
-
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
     # -------------------------
     # HEALTH CHECK
     # -------------------------
