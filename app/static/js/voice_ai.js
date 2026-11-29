@@ -138,6 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // ERROR HANDLING
         recognition.onerror = function (event) {
+            console.error("Speech recognition error:", event.error, event.message);
 
             isRecording = false;
 
