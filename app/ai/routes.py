@@ -9,25 +9,23 @@ from . import ai_bp
 # ---------------------------------------------------------------------------
 
 
-def _call_gemini(transcript: str) -> str:
-    """Send transcript to Google Gemini and return response text."""
 
-    import json
+def _call_gemini(transcript: str) -> str:
+    """Send transcript to Google Gemini with a bounded request timeout."""
+
     from datetime import datetime, timedelta, timezone
+    from google import genai
+    from google.genai import types
 
     api_key = os.getenv('GEMINI_API_KEY')
 
     if not api_key:
         raise RuntimeError('GEMINI_API_KEY not configured')
 
-    try:
-        from google import genai
-    except ImportError as e:
-        raise RuntimeError('google-genai package is not installed') from e
+    today = datetime.now(
+        timezone(timedelta(hours=5, minutes=30))
+    ).date()
 
-    client = genai.Client(api_key=api_key)
-
-    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
     today_str = today.isoformat()
 
     prompt = f"""
@@ -70,7 +68,7 @@ RULES:
 - "In 2 days" means today's date plus 2 calendar days.
 - "Tomorrow" means today's date plus 1 day.
 - "Next week" means 7 calendar days from today.
-- Return the result in YYYY-MM-DD format.
+- Return YYYY-MM-DD format.
 - If no deadline is mentioned, return null.
 - Never invent a deadline.
 
@@ -85,15 +83,32 @@ User's instruction:
 {transcript}
 """
 
-    response = client.models.generate_content(
-        model='gemini-3.8-flash',
-        contents=prompt
-    )
+    try:
+        with genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                timeout=20000,
+                retry_options=types.HttpRetryOptions(
+                    attempts=1
+                )
+            )
+        ) as client:
 
-    if not response.text:
-        raise RuntimeError('Gemini returned an empty response')
+            response = client.models.generate_content(
+                model='gemini-3.8-flash',
+                contents=prompt
+            )
 
-    return response.text
+            if not response.text:
+                raise RuntimeError('Gemini returned an empty response')
+
+            return response.text
+
+    except Exception as e:
+        raise RuntimeError(
+            f'Gemini request failed: {type(e).__name__}: {e}'
+        ) from e
+
 
 
 
