@@ -86,12 +86,19 @@ User's instruction:
     try:
         with genai.Client(
             api_key=api_key,
+
             http_options=types.HttpOptions(
-                timeout=20000,
+                timeout=60000,
                 retry_options=types.HttpRetryOptions(
-                    attempts=1
-                )
+                   attempts=2,
+                   initial_delay=1.0,
+                   max_delay=3.0
+               )
             )
+
+            
+
+
         ) as client:
 
             response = client.models.generate_content(
