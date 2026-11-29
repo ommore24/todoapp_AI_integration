@@ -3,3 +3,4 @@ google-genai
 groq
 gunicorn
 python-dotenv
+mysqlclient
